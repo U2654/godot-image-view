@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dkilvsy42ij0b"]
+
+[ext_resource type="Script" uid="uid://snofjau3lfcb" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Shader" uid="uid://b18ggt4eaooxo" path="res://grayscale.gdshader" id="2_0xm2m"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2yge"]
+shader = ExtResource("2_0xm2m")
+shader_parameter/intensity = 0.0
+
+[node name="Main" type="Control" unique_id=988057585]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ig7tw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=828048647]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuBar" type="MenuBar" parent="VBoxContainer" unique_id=722166756]
+layout_mode = 2
+
+[node name="File" type="PopupMenu" parent="VBoxContainer/MenuBar" unique_id=406637297]
+item_count = 3
+item_0/text = "Load"
+item_0/id = 1
+item_1/id = 0
+item_1/separator = true
+item_2/text = "Quit"
+item_2/id = 2
+
+[node name="Transform" type="PopupMenu" parent="VBoxContainer/MenuBar" unique_id=261307835]
+item_count = 1
+item_0/text = "Gray"
+item_0/checkable = 1
+item_0/id = 0
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=169093042]
+material = SubResource("ShaderMaterial_h2yge")
+layout_mode = 2
+size_flags_vertical = 3
+stretch_mode = 4
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=2100847152]
+title = "Open a File"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png, *.jpg, *.jpeg, *.svg ; Supported Images.")
+use_native_dialog = true
+
+[connection signal="id_pressed" from="VBoxContainer/MenuBar/File" to="." method="_on_menu_item_pressed"]
+[connection signal="id_pressed" from="VBoxContainer/MenuBar/Transform" to="." method="_on_transform_id_pressed"]
+[connection signal="file_selected" from="FileDialog" to="." method="_on_file_selected"]
